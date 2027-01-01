@@ -1,0 +1,18 @@
+flowchart TB
+  DG["Director General<br/>(accountable executive)"] --> DSG["Directorates<br/>(visa, passport, permits, border, nationality)"]
+  DG --> DPO["Data Protection Officer"]
+  DG --> CIO["ICT / CISO"]
+  CIO --> DWA["Platform & DW administrators"]
+  CIO --> DE["Data engineers"]
+  DSG --> DO["Data owners (per domain)"]
+  DO --> ST["Data stewards"]
+  DSG --> AN["Analysts / BI developers"]
+  DSG --> MV["Management viewers"]
+  DPO --> AUD["Internal audit / security auditor"]
+  subgraph EXTS["External oversight & partners"]
+    NCSA["NCSA (data protection authority)"]; RISA["RISA (gov ICT & data hub)"]; NISR2["NISR"]; MININTER["Parent ministry"]
+  end
+  DPO -.-> NCSA
+  CIO -.-> RISA
+  AN -.-> NISR2
+  DG -.-> MININTER

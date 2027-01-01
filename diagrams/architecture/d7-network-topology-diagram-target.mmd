@@ -1,0 +1,27 @@
+flowchart LR
+  U["DGIE users<br/>(government WAN / VPN)"] -->|TLS 1.2+| DMZ
+  subgraph DMZ["DMZ zone"]
+    WAF["WAF / reverse proxy<br/>TLS termination"]
+  end
+  subgraph APPZ["Application zone"]
+    WEB["Next.js"]; APIZ["FastAPI"]
+  end
+  subgraph DATAZ["Data zone (no inbound from users)"]
+    PGZ[("Warehouse DB :5432")]
+  end
+  subgraph INTZ["Integration zone"]
+    ETLZ["ETL workers"]; SFTP["SFTP landing"]; MQ["Message broker (target)"]
+  end
+  subgraph SRCZ["Operational systems zone (DGIE)"]
+    OPS[("Source replicas")]
+  end
+  subgraph MGMT["Management zone"]
+    BAST["Bastion + PAM"]; MONZ["Monitoring"]
+  end
+  WAF -->|443| WEB -->|8000| APIZ -->|5432| PGZ
+  ETLZ -->|5432 read-only| OPS
+  ETLZ -->|5432| PGZ
+  SFTP --> ETLZ
+  MQ --> ETLZ
+  BAST -.->|SSH / psql, MFA, recorded| PGZ
+  MONZ -.->|metrics scrape| APIZ & PGZ

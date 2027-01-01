@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph ID["Identity"]
+    IDP["IdP (target: government AD/SSO)<br/>prototype: local PBKDF2 + TOTP"]
+  end
+  subgraph EDGE["Edge"]
+    TLS["TLS 1.2+ · WAF · rate limits"]
+  end
+  subgraph APPS["Application controls"]
+    JWT["JWT (30 min) · RBAC permissions"]
+    QG["Query guard (lexical) · timeouts · row caps"]
+    SUP["Small-cell suppression"]
+    AL["Audit logging"]
+  end
+  subgraph DBS["Database controls"]
+    ROLES["NOLOGIN functional roles<br/>SET LOCAL ROLE per request"]
+    RLS["Row-level security<br/>org scope GUC"]
+    CLS["Column privileges<br/>(person keys hidden)"]
+    PSEUDO["HMAC pseudonymisation<br/>pepper from KMS"]
+    AUDT["Hash-chained audit.event<br/>UPDATE/DELETE blocked"]
+  end
+  subgraph INFRA["Infrastructure"]
+    ENC["Encryption at rest (LUKS/TDE)"]; SEG["Network zones"]; BKP["Encrypted immutable backups"]; SIEM["SIEM / monitoring"]
+  end
+  IDP --> TLS --> JWT --> QG --> ROLES --> RLS --> CLS
+  JWT --> AL --> AUDT
+  PSEUDO --- CLS
+  AUDT --> SIEM

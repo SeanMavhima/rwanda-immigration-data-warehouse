@@ -1,0 +1,10 @@
+# Runtime dependencies (versions used and tested in the prototype, December 2026)
+fastapi==0.139.0
+uvicorn==0.51.0
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4
+PyJWT==2.10.1
+pydantic==2.12.4
+statsmodels==0.14.5
+# numpy and pandas come in as statsmodels dependencies (tested with numpy 2.3.5, pandas 2.3.3)
+tzdata==2025.2            # IANA zones for mission-local clocks (Windows has no system tz database)

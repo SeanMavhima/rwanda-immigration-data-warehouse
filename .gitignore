@@ -1,0 +1,28 @@
+# Secrets and local configuration
+.env
+*.pem
+*.key
+
+# Generated data (synthetic, but large and reproducible)
+synthetic-data/output/
+backups/
+*.dump
+
+# Test and benchmark artefacts
+.pytest_cache/
+tests/performance/results/plans/
+tests/performance/results/last_run.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Editors
+.vscode/
+.idea/

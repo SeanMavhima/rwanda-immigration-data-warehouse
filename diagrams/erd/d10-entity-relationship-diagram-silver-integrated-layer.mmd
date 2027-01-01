@@ -1,0 +1,67 @@
+erDiagram
+  PERSON ||--o{ PERSON_XREF : "resolved from"
+  PERSON_XREF ||--o{ IDENTITY_TOKEN : "carries"
+  VISA_APPLICANT ||--o{ VISA_APPLICATION : submits
+  PASSPORT_CITIZEN ||--o{ PASSPORT_APPLICATION : submits
+  PERMIT_RESIDENT ||--o{ PERMIT_APPLICATION : submits
+  PASSPORT_CITIZEN ||--o{ CITIZENSHIP_CASE : "applies (applicant_ref)"
+  BORDER_CROSSING }o--|| COUNTRY : nationality
+  VISA_APPLICANT }o--|| COUNTRY : nationality
+  PAYMENT }o--o| VISA_APPLICATION : "settles (application_ref)"
+  PAYMENT {
+    varchar payment_ref PK
+    varchar application_ref
+    numeric amount
+    char currency
+  }
+  PERSON {
+    bigint person_uid PK
+    varchar person_pid UK "pseudonymous"
+    char sex
+    date birth_date
+    char nationality_iso3 FK
+    text_array source_systems
+  }
+  PERSON_XREF {
+    varchar source_system PK
+    text source_person_id PK
+    bigint person_uid FK
+  }
+  IDENTITY_TOKEN {
+    varchar source_system
+    text source_person_id
+    varchar token_type "DOC|NID|NMDOB"
+    char token "HMAC-SHA256"
+  }
+  VISA_APPLICANT {
+    bigint applicant_id PK
+    char doc_token
+    char name_token
+    date birth_date
+    char nationality_iso3 FK
+  }
+  VISA_APPLICATION {
+    bigint app_id PK
+    bigint applicant_id FK
+    varchar category_code
+    varchar status_code
+    timestamptz submitted_at
+    timestamptz decision_at
+    numeric fee_amount
+  }
+  BORDER_CROSSING {
+    uuid event_id PK
+    varchar post_code
+    varchar direction "IN|OUT"
+    timestamptz event_ts
+    char doc_token
+    char nid_token
+    uuid duplicate_of
+    boolean is_late_arrival
+  }
+  COUNTRY {
+    char iso3 PK
+    char iso2
+    varchar region
+    boolean is_eac
+  }

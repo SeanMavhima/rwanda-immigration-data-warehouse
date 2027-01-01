@@ -1,0 +1,12 @@
+flowchart LR
+  S["border_sys.crossing_event"] -->|extract_border_crossing| B["bronze.border_crossing"]
+  B -->|silver_border_dedup| SB["silver.border_crossing"]
+  SB -->|silver_entity_resolution| SP["silver.person"]
+  SP -->|gold_dimensions| DP["gold.dim_person"]
+  SB -->|gold_facts| F["gold.fact_border_movement"]
+  DP --> F
+  RBP["ref.border_post"] -->|gold_dimensions| DBP["gold.dim_border_post"] --> F
+  F -->|refresh_marts| MV["mart_border.mv_movement_daily"]
+  MV --> V["mart_border.movement_daily<br/>(scope-filtered view)"]
+  V --> M["metric: movements"]
+  M --> D["dashboard: Executive / Border"]

@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph SRC["Source"]
+    A1["visa_sys.applicant<br/>(email excluded by contract)"]
+    A2["visa_sys.visa_application"]
+    B1["border_sys.crossing_event<br/>(officer_id excluded)"]
+    P1["payments_YYYYMM.csv"]
+    F1["api_flight/*.jsonl"]
+  end
+  subgraph BRZ["Bronze (raw JSONB)"]
+    BA1[bronze.visa_applicant]; BA2[bronze.visa_application]; BB1[bronze.border_crossing]; BP1[bronze.payment_txn]; BF1[bronze.api_flight_msg]
+  end
+  subgraph SLV["Silver"]
+    SA1["silver.visa_applicant<br/>doc_token · name_token"]; SA2[silver.visa_application]; SB1["silver.border_crossing<br/>doc_token · nid_token · duplicate_of"]; SP1[silver.payment]; SF1[silver.api_flight]
+    SPR["silver.person + person_xref<br/>(entity resolution)"]
+    Q["silver.quarantine"]
+  end
+  subgraph GLD["Gold"]
+    DP[dim_person SCD2]; FA[fact_application]; FB[fact_border_movement]; FR[fact_revenue]; FF[fact_flight_movement]
+  end
+  A1-->BA1-->SA1-->SPR
+  A2-->BA2-->SA2-->FA
+  B1-->BB1-->SB1-->FB
+  SB1-->SPR
+  P1-->BP1-->SP1-->FR
+  F1-->BF1-->SF1-->FF
+  SPR-->DP
+  DP-->FA & FB
+  BA2 & BB1 -. invalid .-> Q

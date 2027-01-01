@@ -1,0 +1,42 @@
+# Custom queries for postgres_exporter (--extend.query-path). The SQL was executed against
+# the prototype warehouse to check it; the exporter itself was not run.
+ridwip_pipeline:
+  query: |
+    SELECT coalesce(extract(epoch FROM now() - max(finished_at) FILTER (WHERE status = 'succeeded')), -1) AS seconds_since_success,
+           count(*) FILTER (WHERE status = 'failed' AND started_at > now() - interval '24 hours') AS failed_runs_24h,
+           coalesce(extract(epoch FROM max(finished_at - started_at) FILTER (WHERE started_at > now() - interval '24 hours')), 0) AS max_duration_seconds_24h
+    FROM ops.etl_run
+  metrics:
+    - seconds_since_success: { usage: GAUGE, description: "Seconds since the last successful pipeline run" }
+    - failed_runs_24h: { usage: GAUGE, description: "Failed pipeline runs in the last 24 hours" }
+    - max_duration_seconds_24h: { usage: GAUGE, description: "Longest pipeline run in the last 24 hours" }
+
+ridwip_dq:
+  query: |
+    SELECT r.severity, count(*) FILTER (WHERE NOT d.passed) AS failing_rules, round(avg(d.pass_pct), 2) AS avg_pass_pct
+    FROM ops.dq_result d JOIN ops.dq_rule r USING (rule_code)
+    WHERE d.run_id = (SELECT max(run_id) FROM ops.dq_result)
+    GROUP BY r.severity
+  metrics:
+    - severity: { usage: LABEL, description: "Rule severity" }
+    - failing_rules: { usage: GAUGE, description: "Rules failing in the latest run" }
+    - avg_pass_pct: { usage: GAUGE, description: "Average pass percentage in the latest run" }
+
+ridwip_security:
+  query: |
+    SELECT count(*) FILTER (WHERE action = 'auth.login' AND outcome = 'failure') AS failed_logins_15m,
+           count(*) FILTER (WHERE action = 'authz.denied') AS authz_denied_15m,
+           count(*) FILTER (WHERE action = 'data.export') AS exports_15m,
+           count(*) FILTER (WHERE action = 'query.blocked') AS blocked_queries_15m
+    FROM audit.event WHERE occurred_at > now() - interval '15 minutes'
+  metrics:
+    - failed_logins_15m: { usage: GAUGE, description: "Failed logins in the last 15 minutes" }
+    - authz_denied_15m: { usage: GAUGE, description: "Authorisation denials in the last 15 minutes" }
+    - exports_15m: { usage: GAUGE, description: "CSV exports in the last 15 minutes" }
+    - blocked_queries_15m: { usage: GAUGE, description: "Query-explorer statements blocked by the guard" }
+
+ridwip_audit_chain:
+  query: "SELECT CASE WHEN is_valid THEN 1 ELSE 0 END AS valid, events_checked FROM audit.verify_chain()"
+  metrics:
+    - valid: { usage: GAUGE, description: "1 when the audit hash chain verifies" }
+    - events_checked: { usage: GAUGE, description: "Audit events verified" }

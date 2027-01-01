@@ -1,0 +1,14 @@
+flowchart TB
+  subgraph PRIMARY["Primary site"]
+    P[("PostgreSQL primary")] -->|WAL stream| HA[("Sync standby")]
+    P -->|archive_command| WAL["WAL archive"]
+    P -->|nightly full + 4-hourly incr| REPO["pgBackRest repo (AES-256)"]
+  end
+  subgraph DR["DR site (in-country)"]
+    R[("Async replica<br/>lag alarm > 5 min")]
+    REPO2["Repo copy (object lock / WORM)"]
+  end
+  P -->|async| R
+  REPO -->|replicate| REPO2
+  WAL --> REPO2
+  OPS["Runbook: promote replica → repoint DNS → resume pipelines from watermarks"] -.-> R

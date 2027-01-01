@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph DC1["Primary government data centre (in-country)"]
+    LB1["Load balancer / WAF"]
+    subgraph APPN["App nodes (2+ VMs or K8s nodes)"]
+      W1["web + api"]; W2["web + api"]
+    end
+    ETL1["ETL / orchestration node"]
+    DB1[("PostgreSQL primary<br/>NVMe, 16–32 vCPU, 64–128 GB RAM")]
+    DB2[("Sync standby (HA)")]
+    BK["Backup server<br/>pgBackRest repo (encrypted)"]
+    MON["Monitoring<br/>Prometheus · Grafana · logs"]
+    HSM["Secrets / KMS (Vault or HSM)"]
+  end
+  subgraph DC2["DR site (second in-country site or approved private cloud)"]
+    DB3[("Async replica")]
+    BK2["Immutable backup copy"]
+    APPDR["Cold / warm app nodes"]
+  end
+  LB1 --> W1 & W2
+  W1 & W2 --> DB1
+  ETL1 --> DB1
+  DB1 -->|sync| DB2
+  DB1 -->|async WAL| DB3
+  BK -->|replicate| BK2
+  DB1 -->|WAL + base backups| BK

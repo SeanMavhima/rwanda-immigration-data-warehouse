@@ -1,0 +1,43 @@
+lookback hours: 720.0
+BACKFILL run 5 succeeded 347.35 idle= False
+   {'task': 'refresh_marts', 'seconds': 143.88, 'rows_in': 8, 'rows_out': 8}
+   {'task': 'silver_entity_resolution', 'seconds': 76.72, 'rows_in': None, 'rows_out': None}
+   {'task': 'dq_checks', 'seconds': 56.95, 'rows_in': 14, 'rows_out': 14}
+   {'task': 'analyze_stats', 'seconds': 39.47, 'rows_in': 137, 'rows_out': 137}
+   {'task': 'gold_dimensions', 'seconds': 11.6, 'rows_in': None, 'rows_out': None}
+   {'task': 'extract_border_crossing', 'seconds': 6.35, 'rows_in': 9741, 'rows_out': 200}
+   {'task': 'reconcile', 'seconds': 5.27, 'rows_in': 8, 'rows_out': 7}
+   {'task': 'extract_visa_application', 'seconds': 1.52, 'rows_in': 3214, 'rows_out': 324}
+   {'task': 'gold_facts', 'seconds': 1.08, 'rows_in': None, 'rows_out': None}
+   {'task': 'consume_api_events', 'seconds': 0.68, 'rows_in': 12466, 'rows_out': 0}
+IDLE run 6 succeeded 47.74 idle= True
+   {'task': 'dq_checks', 'seconds': 42.23, 'rows_in': 14, 'rows_out': 14}
+   {'task': 'reconcile', 'seconds': 2.87, 'rows_in': 8, 'rows_out': 7}
+   {'task': 'consume_api_events', 'seconds': 0.51, 'rows_in': 12466, 'rows_out': 0}
+   {'task': 'extract_border_crossing', 'seconds': 0.28, 'rows_in': 4, 'rows_out': 0}
+   {'task': 'extract_visa_applicant', 'seconds': 0.25, 'rows_in': 7, 'rows_out': 0}
+   {'task': 'extract_citizenship_case', 'seconds': 0.18, 'rows_in': 431, 'rows_out': 0}
+   {'task': 'extract_visa_application', 'seconds': 0.16, 'rows_in': 6, 'rows_out': 0}
+   {'task': 'extract_passport_citizen', 'seconds': 0.15, 'rows_in': 14, 'rows_out': 0}
+   {'task': 'extract_passport_application', 'seconds': 0.13, 'rows_in': 2, 'rows_out': 0}
+   {'task': 'extract_permit_resident', 'seconds': 0.13, 'rows_in': 3, 'rows_out': 0}
+   {'task': 'extract_permit_application', 'seconds': 0.13, 'rows_in': 1, 'rows_out': 0}
+   {'task': 'catalogue_sync', 'seconds': 0.11, 'rows_in': 822, 'rows_out': 822}
+   {'task': 'ingest_payment_files', 'seconds': 0.06, 'rows_in': 0, 'rows_out': 0}
+   {'task': 'prepare_full_refresh', 'seconds': 0.01, 'rows_in': 0, 'rows_out': 0}
+(5, 'border_crossing', 1000200, 1000200, 1000200, 10000200, 'mismatch', 'quarantine_only=0, expected_gold=990434')
+(5, 'citizenship_case', 2000, 2000, 2000, 2000, 'match', 'quarantine_only=0, expected_gold=2000')
+(5, 'passport_application', 40000, 40000, 40000, 40000, 'match', 'quarantine_only=0, expected_gold=40000')
+(5, 'passport_citizen', 27417, 27417, 27417, None, 'match', 'quarantine_only=0')
+(5, 'permit_application', 20000, 20000, 20000, 20000, 'match', 'quarantine_only=0, expected_gold=20000')
+(5, 'permit_resident', 13519, 13519, 13519, None, 'match', 'quarantine_only=0')
+(5, 'visa_applicant', 57028, 57028, 56733, None, 'match', 'quarantine_only=295')
+(5, 'visa_application', 150000, 150000, 149562, 149562, 'match', 'quarantine_only=438, expected_gold=149562')
+(6, 'border_crossing', 1000200, 1000200, 1000200, 10000200, 'mismatch', 'quarantine_only=0, expected_gold=990434')
+(6, 'citizenship_case', 2000, 2000, 2000, 2000, 'match', 'quarantine_only=0, expected_gold=2000')
+(6, 'passport_application', 40000, 40000, 40000, 40000, 'match', 'quarantine_only=0, expected_gold=40000')
+(6, 'passport_citizen', 27417, 27417, 27417, None, 'match', 'quarantine_only=0')
+(6, 'permit_application', 20000, 20000, 20000, 20000, 'match', 'quarantine_only=0, expected_gold=20000')
+(6, 'permit_resident', 13519, 13519, 13519, None, 'match', 'quarantine_only=0')
+(6, 'visa_applicant', 57028, 57028, 56733, None, 'match', 'quarantine_only=295')
+(6, 'visa_application', 150000, 150000, 149562, 149562, 'match', 'quarantine_only=438, expected_gold=149562')

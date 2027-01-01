@@ -1,0 +1,48 @@
+payments with application_ref: 185619
+===== ORIGINAL (2,000-row sample)
+Aggregate  (cost=6201568.27..6201568.28 rows=1 width=16) (actual time=11628.186..11628.189 rows=1 loops=1)
+  Buffers: shared hit=1290848
+  ->  Limit  (cost=0.00..48.27 rows=2000 width=300) (actual time=0.035..13.282 rows=2000 loops=1)
+        Buffers: shared hit=29
+        ->  Seq Scan on payment  (cost=0.00..4480.19 rows=185619 width=300) (actual time=0.029..11.022 rows=2000 loops=1)
+              Filter: (application_ref IS NOT NULL)
+              Buffers: shared hit=29
+  SubPlan 1
+    ->  Index Only Scan using fact_application_nk_uq on fact_application f  (cost=0.42..3100.75 rows=1 width=0) (actual time=5.796..5.796 rows=1 loops=2000)
+          Index Cond: (application_nk = (payment.application_ref)::text)
+          Heap Fetches: 0
+          Buffers: shared hit=1290819
+Planning:
+  Buffers: shared hit=35
+Planning Time: 3.987 ms
+Execution Time: 11628.561 ms
+===== REWRITE (all rows)
+Finalize Aggregate  (cost=15525.06..15525.07 rows=1 width=16) (actual time=591.789..607.428 rows=1 loops=1)
+  Buffers: shared hit=5360
+  ->  Gather  (cost=15524.95..15525.06 rows=1 width=16) (actual time=583.137..607.410 rows=2 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=5360
+        ->  Partial Aggregate  (cost=14524.95..14524.96 rows=1 width=16) (actual time=526.367..526.373 rows=1 loops=2)
+              Buffers: shared hit=5360
+              ->  Hash Left Join  (cost=9976.50..13979.01 rows=109188 width=10) (actual time=396.558..515.581 rows=92810 loops=2)
+                    Hash Cond: ((p.application_ref)::text = (fact_application.application_nk)::text)
+                    Buffers: shared hit=5360
+                    ->  Parallel Seq Scan on payment p  (cost=0.00..3715.88 rows=109188 width=10) (actual time=0.019..27.846 rows=92810 loops=2)
+                          Filter: (application_ref IS NOT NULL)
+                          Buffers: shared hit=2624
+                    ->  Hash  (cost=7331.97..7331.97 rows=211562 width=10) (actual time=395.206..395.208 rows=211562 loops=2)
+                          Buckets: 262144  Batches: 1  Memory Usage: 10793kB
+                          Buffers: shared hit=2733
+                          ->  HashAggregate  (cost=5216.35..7331.97 rows=211562 width=10) (actual time=200.320..293.451 rows=211562 loops=2)
+                                Group Key: fact_application.application_nk
+                                Batches: 1  Memory Usage: 22545kB
+                                Buffers: shared hit=2733
+                                Worker 0:  Batches: 1  Memory Usage: 22545kB
+                                ->  Index Only Scan using fact_application_nk_uq on fact_application  (cost=0.42..4687.45 rows=211562 width=10) (actual time=0.221..51.814 rows=211562 loops=2)
+                                      Heap Fetches: 0
+                                      Buffers: shared hit=2733
+Planning:
+  Buffers: shared hit=80
+Planning Time: 0.855 ms
+Execution Time: 615.889 ms

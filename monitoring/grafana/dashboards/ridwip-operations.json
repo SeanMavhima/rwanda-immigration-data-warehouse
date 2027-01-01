@@ -1,0 +1,49 @@
+{
+  "title": "RIDWIP platform operations",
+  "uid": "ridwip-ops",
+  "schemaVersion": 39,
+  "time": { "from": "now-7d", "to": "now" },
+  "refresh": "1m",
+  "panels": [
+    { "type": "stat", "title": "Hours since last successful pipeline run", "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "ridwip_pipeline_seconds_since_success / 3600" }],
+      "fieldConfig": { "defaults": { "decimals": 1, "thresholds": { "mode": "absolute", "steps": [
+        { "color": "#0aac23", "value": null }, { "color": "#fbb315", "value": 24 }, { "color": "#dc3c3d", "value": 26 } ] } } } },
+    { "type": "stat", "title": "Failing error-severity DQ rules", "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "ridwip_dq_failing_rules{severity=\"error\"}" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [
+        { "color": "#0aac23", "value": null }, { "color": "#dc3c3d", "value": 1 } ] } } } },
+    { "type": "stat", "title": "Audit chain", "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "ridwip_audit_chain_valid" }],
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": {
+        "1": { "text": "Valid", "color": "#0aac23" }, "0": { "text": "BROKEN", "color": "#dc3c3d" } } }] } } },
+    { "type": "stat", "title": "API liveness", "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "probe_success{job=\"api-health\"}" }],
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": {
+        "1": { "text": "Up", "color": "#0aac23" }, "0": { "text": "Down", "color": "#dc3c3d" } } }] } } },
+    { "type": "timeseries", "title": "Average DQ pass % by severity (latest run)", "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "ridwip_dq_avg_pass_pct", "legendFormat": "{{severity}}" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "custom": { "lineWidth": 2 } } } },
+    { "type": "timeseries", "title": "Security events per 15 min", "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [
+        { "expr": "ridwip_security_failed_logins_15m", "legendFormat": "failed logins" },
+        { "expr": "ridwip_security_authz_denied_15m", "legendFormat": "authorisation denied" },
+        { "expr": "ridwip_security_exports_15m", "legendFormat": "exports" },
+        { "expr": "ridwip_security_blocked_queries_15m", "legendFormat": "blocked queries" } ],
+      "fieldConfig": { "defaults": { "custom": { "lineWidth": 2 } } } },
+    { "type": "timeseries", "title": "Longest pipeline run in 24 h (s)", "gridPos": { "x": 0, "y": 12, "w": 12, "h": 7 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "ridwip_pipeline_max_duration_seconds_24h" }],
+      "fieldConfig": { "defaults": { "unit": "s", "custom": { "lineWidth": 2 } } } },
+    { "type": "timeseries", "title": "PostgreSQL connections", "gridPos": { "x": 12, "y": 12, "w": 12, "h": 7 },
+      "datasource": { "uid": "ridwip-prom" },
+      "targets": [{ "expr": "sum(pg_stat_activity_count)" }],
+      "fieldConfig": { "defaults": { "custom": { "lineWidth": 2 } } } }
+  ]
+}

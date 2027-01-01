@@ -1,0 +1,11 @@
+flowchart LR
+  A["Applicant submits<br/>(IREMBO / office)"] --> B["Fee paid"]
+  B --> C["Case reviewed<br/>(operational system)"]
+  C --> D{"Decision"}
+  D -->|approved| E["Document issued"]
+  D -->|rejected| F["Applicant notified"]
+  E --> G["Travel / border crossing"]
+  C & D & E & G -. "events extracted nightly" .-> H["RIDWIP Bronze → Silver → Gold"]
+  H --> I["Ops mart: backlog, processing time, approval rate"]
+  I --> J["Management review<br/>(monthly performance)"]
+  J -->|"resourcing decisions (human)"| C

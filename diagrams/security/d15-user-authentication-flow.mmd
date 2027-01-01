@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant UI as Next.js console
+  participant API as FastAPI /api/auth
+  participant DB as app.user_account
+  participant AU as audit.event
+  U->>UI: username, password, 6-digit TOTP
+  UI->>API: POST /api/auth/login
+  API->>DB: fetch hash, MFA secret, lockout state
+  alt locked (≥5 failures, 15 min)
+    API->>AU: auth.login failure (locked)
+    API-->>UI: 401
+  else verify PBKDF2-SHA256 (310k) and TOTP (±30 s)
+    API->>DB: reset counters, last_login_at
+    API->>AU: auth.login success
+    API-->>UI: JWT (HS256, 30 min, iss=ridwip-prototype)
+  end
+  UI->>API: GET /api/auth/me (Bearer)
+  API-->>UI: roles, permissions, db_role, org_scope
+  Note over UI: navigation filtered by permission, the server re-checks on every call

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Chart roles (validated default palette from the dataviz method; light mode). */
+:root {
+  --surface-1: #ffffff;
+  --page: #f6f7f9;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+  --success-text: #006c10;
+}
+
+html, body { background: var(--page); color: var(--text-primary); }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* SQL editor: transparent textarea over a highlighted <pre> */
+.sql-wrap { position: relative; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; line-height: 20px; }
+.sql-wrap pre, .sql-wrap textarea { margin: 0; padding: 12px; white-space: pre-wrap; word-wrap: break-word; tab-size: 2; border: 0; }
+.sql-wrap textarea { position: absolute; inset: 0; width: 100%; height: 100%; color: transparent; background: transparent; caret-color: #111; resize: none; outline: none; overflow: auto; }
+.sql-kw { color: #1757ac; font-weight: 600; }
+.sql-str { color: #9a3412; }
+.sql-num { color: #6a4ce2; }
+.sql-com { color: #6b7280; font-style: italic; }
+.sql-fn { color: #0f766e; }
+
+@media (forced-colors: active) {
+  .chart-mark { forced-color-adjust: none; }
+}
+
+/* Command Centre / Pitch mode motion. Disabled for users who prefer reduced motion. */
+@keyframes ridwip-dash { to { stroke-dashoffset: -24; } }
+@keyframes ridwip-pulse { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes ridwip-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes ridwip-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ridwip-flow { stroke-dasharray: 3 5; animation: ridwip-dash 1.6s linear infinite; }
+.ridwip-pulse { transform-box: fill-box; transform-origin: center; animation: ridwip-pulse 1.8s ease-out infinite; }
+.ridwip-ticker { display: inline-flex; animation: ridwip-ticker 60s linear infinite; }
+.ridwip-rise { animation: ridwip-rise 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .ridwip-flow, .ridwip-pulse, .ridwip-ticker, .ridwip-rise { animation: none; }
+}

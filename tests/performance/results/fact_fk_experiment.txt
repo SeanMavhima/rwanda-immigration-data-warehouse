@@ -1,0 +1,2 @@
+with 9 FK triggers: inserted 79184 rows, insert 20.1s, re-add+validate FKs 0.0s, total 20.1s
+FKs dropped, re-added after: inserted 79184 rows, insert 5.9s, re-add+validate FKs 8.7s, total 14.6s

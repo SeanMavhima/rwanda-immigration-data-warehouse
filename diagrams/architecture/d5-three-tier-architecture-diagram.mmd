@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph T1["Presentation tier"]
+    BROWSER["Browser"] --> NEXT["Next.js server<br/>(static console + /api proxy)"]
+  end
+  subgraph T2["Application tier"]
+    FAST["FastAPI (uvicorn workers)<br/>auth · RBAC · semantic layer · query guard"]
+    ORCH["Pipeline orchestrator"]
+  end
+  subgraph T3["Data tier"]
+    PG[("PostgreSQL primary<br/>warehouse")]
+    REP[("Read replica<br/>(target)")]
+    SRCDB[("Source replicas<br/>(read-only)")]
+  end
+  NEXT -->|HTTPS /api| FAST
+  FAST -->|pooled, role-scoped| PG
+  FAST -. "BI reads (target)" .-> REP
+  ORCH -->|ridwip_etl| PG
+  ORCH -->|read-only| SRCDB
+  PG -->|streaming replication| REP

@@ -1,0 +1,453 @@
+{
+  "started": "2026-12-18T18:07:26",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "python": "3.13.9"
+  },
+  "postgres": {
+    "server_version": "17.12",
+    "shared_buffers": "128MB",
+    "work_mem": "32MB",
+    "maintenance_work_mem": "512MB",
+    "effective_cache_size": "4GB",
+    "max_parallel_workers_per_gather": "2",
+    "random_page_cost": "1.1",
+    "jit": "on"
+  },
+  "scales": [
+    {
+      "scale": "medium",
+      "generate_seconds": 9.1,
+      "generated": {
+        "border_events": 100000,
+        "payments": 18635,
+        "api_messages": 38774,
+        "seconds": 9.1
+      },
+      "full_pipeline_seconds": 125.85,
+      "full_pipeline_tasks": [
+        {
+          "task": "gold_facts",
+          "seconds": 36.7,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "silver_border_dedup",
+          "seconds": 35.29,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "extract_border_crossing",
+          "seconds": 11.93,
+          "rows_in": 100000,
+          "rows_out": 100000
+        },
+        {
+          "task": "silver_standardise",
+          "seconds": 9.48,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "analyze_stats",
+          "seconds": 7.02,
+          "rows_in": 136,
+          "rows_out": 136
+        },
+        {
+          "task": "consume_api_events",
+          "seconds": 5.59,
+          "rows_in": 39535,
+          "rows_out": 38774
+        },
+        {
+          "task": "silver_entity_resolution",
+          "seconds": 5.33,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "refresh_marts",
+          "seconds": 3.08,
+          "rows_in": 8,
+          "rows_out": 8
+        }
+      ],
+      "noop_incremental_seconds": 17.67,
+      "daily_increment_seconds": 19.3,
+      "increment": {
+        "visa_decided": 32,
+        "nationality_corrections": 3,
+        "new_border_events": 200
+      },
+      "reconciliation_all_match": true,
+      "dq": {
+        "passed": 13,
+        "total": 14
+      },
+      "counts": {
+        "bronze_border": 100000,
+        "silver_border": 100000,
+        "fact_border_movement": 99027,
+        "fact_application": 21155,
+        "dim_person": 21466,
+        "fact_flight_movement": 19370,
+        "fact_revenue": 18635
+      },
+      "db_size": "289 MB",
+      "queries": {
+        "Q1_star_join_6_months": {
+          "median_ms": 40.39,
+          "min_ms": 25.61,
+          "max_ms": 43.36,
+          "rows": 144,
+          "partitions_scanned": 6,
+          "parallel": false
+        },
+        "Q2_full_history_by_nationality_group": {
+          "median_ms": 105.43,
+          "min_ms": 101.15,
+          "max_ms": 109.52,
+          "rows": 16,
+          "partitions_scanned": 47,
+          "parallel": false
+        },
+        "Q3_same_question_from_mart": {
+          "median_ms": 82.08,
+          "min_ms": 78.08,
+          "max_ms": 87.14,
+          "rows": 16,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q4_processing_time_percentiles": {
+          "median_ms": 52.94,
+          "min_ms": 52.67,
+          "max_ms": 54.11,
+          "rows": 232,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q5_one_post_one_day_drill": {
+          "median_ms": 1.87,
+          "min_ms": 1.7,
+          "max_ms": 1.97,
+          "rows": 11,
+          "partitions_scanned": 3,
+          "parallel": false
+        },
+        "Q6_dashboard_kpi_mart": {
+          "median_ms": 1.55,
+          "min_ms": 1.4,
+          "max_ms": 1.66,
+          "rows": 5,
+          "partitions_scanned": 0,
+          "parallel": false
+        }
+      },
+      "queries_scoped": {
+        "Q1_star_join_6_months": {
+          "median_ms": 15.21,
+          "min_ms": 14.46,
+          "max_ms": 16.0,
+          "rows": 24,
+          "partitions_scanned": 6,
+          "parallel": false
+        },
+        "Q2_full_history_by_nationality_group": {
+          "median_ms": 58.12,
+          "min_ms": 56.98,
+          "max_ms": 83.79,
+          "rows": 16,
+          "partitions_scanned": 47,
+          "parallel": false
+        },
+        "Q3_same_question_from_mart": {
+          "median_ms": 86.94,
+          "min_ms": 82.07,
+          "max_ms": 119.67,
+          "rows": 16,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q4_processing_time_percentiles": {
+          "median_ms": 11.93,
+          "min_ms": 11.51,
+          "max_ms": 12.49,
+          "rows": 47,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q5_one_post_one_day_drill": {
+          "median_ms": 2.31,
+          "min_ms": 2.16,
+          "max_ms": 3.38,
+          "rows": 11,
+          "partitions_scanned": 3,
+          "parallel": false
+        },
+        "Q6_dashboard_kpi_mart": {
+          "median_ms": 1.61,
+          "min_ms": 1.57,
+          "max_ms": 1.93,
+          "rows": 1,
+          "partitions_scanned": 0,
+          "parallel": false
+        }
+      }
+    },
+    {
+      "scale": "large",
+      "generate_seconds": 67.9,
+      "generated": {
+        "border_events": 1000000,
+        "payments": 185619,
+        "api_messages": 68664,
+        "seconds": 67.7
+      },
+      "full_pipeline_seconds": 751.64,
+      "full_pipeline_tasks": [
+        {
+          "task": "gold_facts",
+          "seconds": 283.81,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "silver_border_dedup",
+          "seconds": 162.32,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "extract_border_crossing",
+          "seconds": 71.13,
+          "rows_in": 1000000,
+          "rows_out": 1000000
+        },
+        {
+          "task": "silver_entity_resolution",
+          "seconds": 63.2,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "silver_standardise",
+          "seconds": 57.59,
+          "rows_in": null,
+          "rows_out": null
+        },
+        {
+          "task": "analyze_stats",
+          "seconds": 40.73,
+          "rows_in": 136,
+          "rows_out": 136
+        },
+        {
+          "task": "refresh_marts",
+          "seconds": 15.24,
+          "rows_in": 8,
+          "rows_out": 8
+        },
+        {
+          "task": "gold_dimensions",
+          "seconds": 10.2,
+          "rows_in": null,
+          "rows_out": null
+        }
+      ],
+      "noop_incremental_seconds": 154.74,
+      "daily_increment_seconds": 156.32,
+      "increment": {
+        "visa_decided": 324,
+        "nationality_corrections": 3,
+        "new_border_events": 200
+      },
+      "reconciliation_all_match": true,
+      "dq": {
+        "passed": 14,
+        "total": 14
+      },
+      "counts": {
+        "bronze_border": 1000000,
+        "silver_border": 1000000,
+        "fact_border_movement": 990234,
+        "fact_application": 211562,
+        "dim_person": 213904,
+        "fact_flight_movement": 34269,
+        "fact_revenue": 185619
+      },
+      "db_size": "2205 MB",
+      "queries": {
+        "Q1_star_join_6_months": {
+          "median_ms": 204.59,
+          "min_ms": 201.71,
+          "max_ms": 213.03,
+          "rows": 144,
+          "partitions_scanned": 6,
+          "parallel": false
+        },
+        "Q2_full_history_by_nationality_group": {
+          "median_ms": 875.31,
+          "min_ms": 859.39,
+          "max_ms": 897.28,
+          "rows": 16,
+          "partitions_scanned": 47,
+          "parallel": false
+        },
+        "Q3_same_question_from_mart": {
+          "median_ms": 182.17,
+          "min_ms": 181.24,
+          "max_ms": 199.77,
+          "rows": 16,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q4_processing_time_percentiles": {
+          "median_ms": 590.09,
+          "min_ms": 562.95,
+          "max_ms": 606.5,
+          "rows": 238,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q5_one_post_one_day_drill": {
+          "median_ms": 3.26,
+          "min_ms": 2.95,
+          "max_ms": 5.13,
+          "rows": 22,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q6_dashboard_kpi_mart": {
+          "median_ms": 1.85,
+          "min_ms": 1.59,
+          "max_ms": 2.28,
+          "rows": 5,
+          "partitions_scanned": 0,
+          "parallel": false
+        }
+      },
+      "queries_scoped": {
+        "Q1_star_join_6_months": {
+          "median_ms": 103.65,
+          "min_ms": 99.17,
+          "max_ms": 110.18,
+          "rows": 24,
+          "partitions_scanned": 6,
+          "parallel": false
+        },
+        "Q2_full_history_by_nationality_group": {
+          "median_ms": 471.12,
+          "min_ms": 432.1,
+          "max_ms": 502.99,
+          "rows": 16,
+          "partitions_scanned": 47,
+          "parallel": false
+        },
+        "Q3_same_question_from_mart": {
+          "median_ms": 171.94,
+          "min_ms": 171.35,
+          "max_ms": 178.9,
+          "rows": 16,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q4_processing_time_percentiles": {
+          "median_ms": 125.08,
+          "min_ms": 121.25,
+          "max_ms": 132.45,
+          "rows": 47,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q5_one_post_one_day_drill": {
+          "median_ms": 3.25,
+          "min_ms": 3.03,
+          "max_ms": 3.92,
+          "rows": 22,
+          "partitions_scanned": 0,
+          "parallel": false
+        },
+        "Q6_dashboard_kpi_mart": {
+          "median_ms": 1.92,
+          "min_ms": 1.7,
+          "max_ms": 2.33,
+          "rows": 1,
+          "partitions_scanned": 0,
+          "parallel": false
+        }
+      }
+    }
+  ],
+  "api_load": {
+    "virtual_users": 20,
+    "seconds": 30.9,
+    "requests": 792,
+    "errors": 0,
+    "throughput_rps": 25.6,
+    "p50_ms": 708.9,
+    "p95_ms": 1024.0,
+    "p99_ms": 1213.1
+  },
+  "stress": {
+    "rows_added": 9009766,
+    "fact_rows": 10000000,
+    "insert_seconds": 1831.0,
+    "mart_refresh_seconds": 134.7,
+    "db_size": "4254 MB",
+    "queries": {
+      "Q1_star_join_6_months": {
+        "median_ms": 2049.54,
+        "min_ms": 1991.64,
+        "max_ms": 2121.22,
+        "rows": 144,
+        "partitions_scanned": 6,
+        "parallel": false
+      },
+      "Q2_full_history_by_nationality_group": {
+        "median_ms": 9990.24,
+        "min_ms": 9813.76,
+        "max_ms": 10061.81,
+        "rows": 16,
+        "partitions_scanned": 47,
+        "parallel": false
+      },
+      "Q3_same_question_from_mart": {
+        "median_ms": 166.95,
+        "min_ms": 163.99,
+        "max_ms": 173.68,
+        "rows": 16,
+        "partitions_scanned": 0,
+        "parallel": false
+      },
+      "Q4_processing_time_percentiles": {
+        "median_ms": 540.21,
+        "min_ms": 525.36,
+        "max_ms": 561.0,
+        "rows": 238,
+        "partitions_scanned": 0,
+        "parallel": false
+      },
+      "Q5_one_post_one_day_drill": {
+        "median_ms": 9.71,
+        "min_ms": 9.71,
+        "max_ms": 10.94,
+        "rows": 24,
+        "partitions_scanned": 0,
+        "parallel": false
+      },
+      "Q6_dashboard_kpi_mart": {
+        "median_ms": 1.93,
+        "min_ms": 1.79,
+        "max_ms": 2.06,
+        "rows": 5,
+        "partitions_scanned": 0,
+        "parallel": false
+      }
+    }
+  }
+}

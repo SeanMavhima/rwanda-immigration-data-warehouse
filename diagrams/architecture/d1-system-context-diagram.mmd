@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph EXT["External actors (UNCONFIRMED integrations)"]
+    IREMBO["IREMBO e-services<br/>(application channel)"]
+    NPIU["NPIU API/PNR domain<br/>(flight-level aggregates only)"]
+    PAY["Payment / revenue systems<br/>(file drop)"]
+    NDH["National Data Hub /<br/>interoperability platform"]
+    NISR["NISR & ministries<br/>(statistical outputs)"]
+  end
+  subgraph DGIE["DGIE operational systems (mocked)"]
+    VS["Visa"]; PS["Passport"]; RP["Residence & work permits"]; NS["Nationality"]; BS["Border management"]
+  end
+  RIDWIP(["RIDWIP<br/>analytical warehouse & intelligence platform"])
+  USERS["DGIE users<br/>management · analysts · stewards · auditors"]
+  VS & PS & RP & NS & BS -->|read-only extract / CDC| RIDWIP
+  IREMBO -.->|via DGIE systems| VS
+  NPIU -->|per-flight counts| RIDWIP
+  PAY -->|signed CSV + manifest| RIDWIP
+  RIDWIP -->|aggregates under DSA| NDH
+  RIDWIP -->|suppressed statistics| NISR
+  USERS -->|HTTPS + MFA| RIDWIP

@@ -1,0 +1,17 @@
+flowchart TB
+  P0["prepare_full_refresh<br/>(full mode only)"] --> E["extract_* (8 relational entities)<br/>watermark ≥, allow-list columns, drift report"]
+  P0 --> FI["ingest_payment_files<br/>SHA-256 + row-count check"]
+  P0 --> EV["consume_api_events<br/>dedupe by message_id"]
+  E --> SS["silver_standardise<br/>codes · types · tokens · quarantine"]
+  FI --> SS
+  EV --> SS
+  E --> BD["silver_border_dedup<br/>5-minute double-scan rule"]
+  SS & BD --> ER["silver_entity_resolution<br/>label propagation · golden record"]
+  ER --> GDIM["gold_dimensions<br/>SCD 0/1/2/3"]
+  GDIM --> GF["gold_facts<br/>point-in-time lookups · partitions"]
+  GF --> DQG{"dq_checks<br/>quality gate"}
+  GF --> REC["reconcile<br/>source=bronze=silver+quarantine→gold"]
+  DQG -->|pass| RM["refresh_marts (CONCURRENTLY)"]
+  REC --> RM
+  DQG -->|critical fail| STOP["run failed · marts NOT refreshed"]
+  RM --> AN["analyze_stats"] --> CS["catalogue_sync"]

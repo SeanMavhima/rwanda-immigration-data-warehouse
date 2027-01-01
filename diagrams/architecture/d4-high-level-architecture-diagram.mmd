@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph SRC["1 · Sources"]
+    S1[(visa_sys)]; S2[(passport_sys)]; S3[(permit_sys)]; S4[(nationality_sys)]; S5[(border_sys)]; S6[/payment CSV/]; S7[/flight events/]
+  end
+  subgraph ING["2 · Ingestion"]
+    C1["Watermark / CDC connector"]; C2["File connector<br/>SHA-256 manifest"]; C3["Event consumer<br/>allow-list"]
+  end
+  subgraph DW["PostgreSQL warehouse"]
+    STG["3 · staging<br/>UNLOGGED"] --> BR["4 · bronze<br/>append-only raw"]
+    BR --> SV["5–6 · silver<br/>cleansed · integrated · pseudonymised"]
+    SV --> GD["7 · gold<br/>conformed star schemas"]
+    GD --> MT["8 · marts<br/>ops · border · revenue · strategic"]
+    MT --> SEM["9 · semantic metrics"]
+  end
+  subgraph APP["10–11 · BI & analytics"]
+    API["FastAPI<br/>RBAC · audit"] --> UI["Next.js console"]
+    API --> FC["Forecast service"]
+  end
+  subgraph GOV["12 · Governance & security"]
+    CAT["catalogue · lineage · glossary · DSAs"]; AUD2["hash-chained audit"]; DQ["DQ rules & gate"]
+  end
+  S1 & S2 & S3 & S4 & S5 --> C1
+  S6 --> C2
+  S7 --> C3
+  C1 & C2 & C3 --> STG
+  SEM --> API
+  GD --> API
+  DW --- GOV
+  ORC["Orchestrator<br/>(runner / Airflow)"] -.controls.-> ING & DW

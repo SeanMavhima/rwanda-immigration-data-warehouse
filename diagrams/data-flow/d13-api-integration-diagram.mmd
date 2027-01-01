@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  participant SRC as Source system (replica)
+  participant ETL as ETL connector
+  participant NPIU as NPIU aggregate publisher
+  participant DW as Warehouse (bronze)
+  participant API as RIDWIP API
+  participant NDH as National Data Hub (target)
+  ETL->>SRC: SELECT contract columns WHERE updated_at >= watermark
+  SRC-->>ETL: rows (server-side cursor batches)
+  ETL->>DW: COPY → staging, then INSERT … ON CONFLICT DO NOTHING
+  NPIU-->>ETL: flight message {message_id, flight_no, passengers_total, …}
+  ETL->>ETL: drop non-allow-listed fields, dedupe message_id
+  ETL->>DW: insert bronze.api_flight_msg
+  NDH->>API: GET /api/analytics/metric/{code} (mTLS + client credentials, target)
+  API->>API: authorise, apply DSA scope, suppress small cells
+  API-->>NDH: aggregate JSON (OpenAPI 3.1 contract)

@@ -1,0 +1,17 @@
+# Next.js console image. NOT BUILT in the prototype environment (no Docker available).
+FROM node:24-alpine AS build
+WORKDIR /web
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:24-alpine
+WORKDIR /web
+ENV NODE_ENV=production
+COPY --from=build /web/.next ./.next
+COPY --from=build /web/package.json /web/package-lock.json /web/next.config.ts ./
+RUN npm ci --omit=dev && addgroup -S ridwip && adduser -S ridwip -G ridwip
+USER ridwip
+EXPOSE 3000
+CMD ["npx", "next", "start", "-p", "3000"]

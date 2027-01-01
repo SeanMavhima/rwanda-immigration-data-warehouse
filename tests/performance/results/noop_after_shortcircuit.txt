@@ -1,0 +1,7 @@
+{"run_id": 4, "status": "succeeded", "seconds": 328.82, "idle": false}
+{'task': 'refresh_marts', 'seconds': 133.29, 'rows_in': 8, 'rows_out': 8}
+{'task': 'silver_entity_resolution', 'seconds': 81.91, 'rows_in': None, 'rows_out': None}
+{'task': 'dq_checks', 'seconds': 53.16, 'rows_in': 14, 'rows_out': 14}
+{'task': 'analyze_stats', 'seconds': 39.09, 'rows_in': 136, 'rows_out': 136}
+{'task': 'gold_dimensions', 'seconds': 8.34, 'rows_in': None, 'rows_out': None}
+{'task': 'reconcile', 'seconds': 5.5, 'rows_in': 8, 'rows_out': 7}

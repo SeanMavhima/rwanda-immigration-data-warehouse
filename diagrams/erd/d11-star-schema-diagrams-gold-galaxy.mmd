@@ -1,0 +1,49 @@
+erDiagram
+  FACT_APPLICATION }o--|| DIM_SERVICE : service_sk
+  FACT_APPLICATION }o--|| DIM_SERVICE_CATEGORY : "service_category_sk (SCD2)"
+  FACT_APPLICATION }o--|| DIM_PERSON : "person_sk (restricted)"
+  FACT_APPLICATION }o--|| DIM_COUNTRY : "nationality_sk (role: nationality)"
+  FACT_APPLICATION }o--|| DIM_ORGANISATION : organisation_sk
+  FACT_APPLICATION }o--|| DIM_CHANNEL : channel_sk
+  FACT_APPLICATION }o--|| DIM_APPLICATION_STATUS : status_sk
+  FACT_APPLICATION }o--|| DIM_DATE : "submitted / decision / issued (role-playing)"
+  FACT_APPLICATION }o--|| DIM_AGE_BAND : age_band_sk
+  FACT_BORDER_MOVEMENT }o--|| DIM_DATE : date_key
+  FACT_BORDER_MOVEMENT }o--|| DIM_TIME : time_key
+  FACT_BORDER_MOVEMENT }o--|| DIM_BORDER_POST : "border_post_sk (SCD2)"
+  FACT_BORDER_MOVEMENT }o--|| DIM_COUNTRY : nationality_sk
+  FACT_BORDER_MOVEMENT }o--|| DIM_DOCUMENT_TYPE : document_type_sk
+  FACT_BORDER_MOVEMENT }o--|| DIM_MOVEMENT_PROFILE : "junk: direction × mode"
+  FACT_BORDER_MOVEMENT }o--|| DIM_PERSON : person_sk
+  FACT_REVENUE }o--|| DIM_SERVICE : service_sk
+  FACT_REVENUE }o--|| DIM_DATE : date_key
+  FACT_FLIGHT_MOVEMENT }o--|| DIM_DATE : date_key
+  FACT_APPLICATION {
+    bigint application_sk PK
+    int submitted_date_key FK
+    int decision_date_key FK
+    bool is_approved
+    numeric processing_days
+    bool within_charter_target
+    numeric fee_amount_usd
+  }
+  FACT_BORDER_MOVEMENT {
+    date movement_date PK "partition key"
+    bigint movement_sk PK
+    uuid event_id "degenerate"
+    smallint movement_count
+    bool is_late_arrival
+  }
+  FACT_REVENUE {
+    bigint revenue_sk PK
+    varchar payment_nk "degenerate"
+    numeric amount_usd
+    numeric amount_rwf
+    bool is_reversal
+  }
+  FACT_FLIGHT_MOVEMENT {
+    bigint flight_movement_sk PK
+    varchar direction
+    int passengers_total
+    int crew_total
+  }

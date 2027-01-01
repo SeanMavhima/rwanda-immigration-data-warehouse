@@ -1,0 +1,3 @@
+seeded 9 demo users (password: Ridwip-Demo-2026!)
+  API load: {'virtual_users': 20, 'seconds': 30.3, 'requests': 1825, 'errors': 0, 'throughput_rps': 60.2, 'p50_ms': 312.6, 'p95_ms': 457.9, 'p99_ms': 495.8}
+after pool fix, warehouse at stress state: {"virtual_users": 20, "seconds": 30.3, "requests": 1825, "errors": 0, "throughput_rps": 60.2, "p50_ms": 312.6, "p95_ms": 457.9, "p99_ms": 495.8}

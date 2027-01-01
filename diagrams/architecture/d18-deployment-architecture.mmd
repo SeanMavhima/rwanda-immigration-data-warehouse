@@ -1,0 +1,12 @@
+flowchart LR
+  DEV["Developer"] -->|git push| CI["CI pipeline<br/>lint · pytest · npm build · SAST · image scan"]
+  CI -->|signed images| REG["In-country container registry"]
+  REG --> TEST["Test env<br/>(synthetic data)"]
+  TEST -->|UAT sign-off + CAB| PROD
+  subgraph PROD["Production (target)"]
+    direction TB
+    K["Compose / Kubernetes<br/>web · api · etl"] --> PGP[("PostgreSQL HA")]
+    MIG["migrate.py (checksummed ledger)"] --> PGP
+    SEC["Vault / KMS secrets"] -.-> K
+  end
+  PROD -.->|metrics, logs| OBS["Prometheus · Grafana · SIEM"]

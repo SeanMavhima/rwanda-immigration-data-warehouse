@@ -1,0 +1,56 @@
+== scale medium
+[source] ridwip_source_perf
+  applying database/source/001_mock_source_systems.sql
+[cluster] roles
+[warehouse] ridwip_dw_perf
+  applying database/warehouse/010_schemas_ops.sql
+  applying database/staging/020_staging_bronze.sql
+  applying database/warehouse/030_reference_data.sql
+  applying database/warehouse/040_silver.sql
+  applying database/dimensions/050_dimensions.sql
+  applying database/facts/060_facts.sql
+  applying database/indexes/065_indexes.sql
+  applying database/marts/070_marts.sql
+  applying database/views/075_views_semantic.sql
+  applying database/warehouse/080_governance_audit_app.sql
+  applying database/warehouse/085_governance_seed_dq_rules.sql
+  applying database/warehouse/095_security.sql
+  applying database/migrations/V2__source_contracts.sql
+  13 warehouse migration(s) applied
+  generated in 6.0s: {'border_events': 100000, 'payments': 18635, 'api_messages': 38774, 'seconds': 6.0}
+  full pipeline 87.0s
+  no-change incremental 19.4s, daily increment 18.26s
+  queries (scope ALL):
+  Q1_star_join_6_months                    median      22.39 ms  rows=144
+  Q2_full_history_by_nationality_group     median      78.04 ms  rows=16
+  Q3_same_question_from_mart               median      48.87 ms  rows=16
+  Q4_processing_time_percentiles           median      40.32 ms  rows=232
+  Q5_one_post_one_day_drill                median       1.75 ms  rows=11
+  Q6_dashboard_kpi_mart                    median       0.62 ms  rows=5
+  queries (scope RBG,RBP):
+  Q1_star_join_6_months                    median      10.94 ms  rows=24
+  Q2_full_history_by_nationality_group     median      50.65 ms  rows=16
+  Q3_same_question_from_mart               median      59.33 ms  rows=16
+  Q4_processing_time_percentiles           median      10.79 ms  rows=47
+  Q5_one_post_one_day_drill                median       2.15 ms  rows=11
+  Q6_dashboard_kpi_mart                    median       0.67 ms  rows=1
+== scale large
+[source] ridwip_source_perf
+  applying database/source/001_mock_source_systems.sql
+[cluster] roles
+[warehouse] ridwip_dw_perf
+  applying database/warehouse/010_schemas_ops.sql
+  applying database/staging/020_staging_bronze.sql
+  applying database/warehouse/030_reference_data.sql
+  applying database/warehouse/040_silver.sql
+  applying database/dimensions/050_dimensions.sql
+  applying database/facts/060_facts.sql
+  applying database/indexes/065_indexes.sql
+  applying database/marts/070_marts.sql
+  applying database/views/075_views_semantic.sql
+  applying database/warehouse/080_governance_audit_app.sql
+  applying database/warehouse/085_governance_seed_dq_rules.sql
+  applying database/warehouse/095_security.sql
+  applying database/migrations/V2__source_contracts.sql
+  13 warehouse migration(s) applied
+  generated in 45.2s: {'border_events': 1000000, 'payments': 185619, 'api_messages': 68664, 'seconds': 45.1}

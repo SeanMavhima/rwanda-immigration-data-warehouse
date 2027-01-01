@@ -1,0 +1,8 @@
+flowchart LR
+  HP(("HUB_PERSON<br/>person_hk")) --- LPA{{"LINK_PERSON_APPLICATION"}} --- HA(("HUB_APPLICATION<br/>application_hk"))
+  HP --- LPC{{"LINK_PERSON_CROSSING"}} --- HC(("HUB_CROSSING<br/>event_hk"))
+  HC --- LCP{{"LINK_CROSSING_POST"}} --- HB(("HUB_BORDER_POST"))
+  HP --- SP1["SAT_PERSON_VISA<br/>(source: visa_sys)"]
+  HP --- SP2["SAT_PERSON_PASSPORT<br/>(source: passport_sys)"]
+  HA --- SA1["SAT_APPLICATION_STATUS<br/>(effectivity)"]
+  HC --- SC1["SAT_CROSSING_DETAIL"]

@@ -1,0 +1,13 @@
+[('gold.allowed_org_sks()', 'u'), ('gold.org_scope_allows(text)', 'u')]
+unsafe (current)       scope=ALL      Q1_star_join_6_months                    median   2097.0 ms  rows=144  workers=False  digest=57921707
+unsafe (current)       scope=ALL      Q2_full_history_by_nationality_group     median  11438.6 ms  rows=16  workers=False  digest=42784773
+unsafe (current)       scope=ALL      Q4_processing_time_percentiles           median    562.2 ms  rows=238  workers=False  digest=63972376
+PARALLEL SAFE          scope=ALL      Q1_star_join_6_months                    median    775.1 ms  rows=144  workers=True  digest=57921707
+PARALLEL SAFE          scope=ALL      Q2_full_history_by_nationality_group     median   3579.7 ms  rows=16  workers=True  digest=42784773
+PARALLEL SAFE          scope=ALL      Q4_processing_time_percentiles           median    582.7 ms  rows=238  workers=False  digest=63972376
+unsafe (current)       scope=RBG,RBP  Q1_star_join_6_months                    median    957.4 ms  rows=24  workers=False  digest=31879732
+unsafe (current)       scope=RBG,RBP  Q2_full_history_by_nationality_group     median   6446.8 ms  rows=16  workers=False  digest=69220649
+unsafe (current)       scope=RBG,RBP  Q4_processing_time_percentiles           median    105.6 ms  rows=47  workers=False  digest=10582567
+PARALLEL SAFE          scope=RBG,RBP  Q1_star_join_6_months                    median    412.3 ms  rows=24  workers=True  digest=31879732
+PARALLEL SAFE          scope=RBG,RBP  Q2_full_history_by_nationality_group     median   2149.9 ms  rows=16  workers=True  digest=69220649
+PARALLEL SAFE          scope=RBG,RBP  Q4_processing_time_percentiles           median    111.4 ms  rows=47  workers=False  digest=10582567

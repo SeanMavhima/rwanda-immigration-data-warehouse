@@ -1,0 +1,16 @@
+sequenceDiagram
+  autonumber
+  actor A as Analyst
+  participant UI as Query explorer
+  participant API as /api/query/execute
+  participant G as Query guard
+  participant PG as PostgreSQL
+  A->>UI: SELECT … (Ctrl+Enter)
+  UI->>API: {sql, mode: execute|explain|analyze}
+  API->>G: single statement? SELECT/WITH? blocked keywords/functions?
+  G-->>API: accepted (or 400 + audit "query.blocked")
+  API->>PG: BEGIN READ ONLY, SET LOCAL ROLE ridwip_query_ro, set scope + statement_timeout
+  PG->>PG: parse → rewrite (views, RLS quals) → plan (cost-based) → execute
+  PG-->>API: rows (capped at max_rows+1) or JSON plan
+  API->>API: write app.query_history + audit.event
+  API-->>UI: columns, rows, duration, truncated flag / plan tree
